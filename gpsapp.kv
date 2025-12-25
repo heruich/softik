@@ -1,0 +1,44 @@
+#:import hex kivy.utils.get_color_from_hex
+
+<CustomButton@Button>:
+    background_color: hex('#4CAF50') if self.state == 'normal' else hex('#45a049')
+    color: 1, 1, 1, 1
+    font_size: '16sp'
+    bold: True
+
+<GPSApp>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 10
+        spacing: 5
+
+        Label:
+            text: 'GPS Tracker ESP32'
+            font_size: '24sp'
+            bold: True
+            color: hex('#2196F3')
+            size_hint_y: 0.1
+
+        BoxLayout:
+            size_hint_y: 0.08
+            spacing: 10
+
+            Label:
+                text: '🔴'
+                font_size: '20sp'
+                size_hint_x: 0.1
+
+            Label:
+                text: 'Отключено'
+                font_size: '16sp'
+                color: hex('#F44336')
+                text_size: self.size
+                halign: 'left'
+                valign: 'middle'
+
+        TextInput:
+            hint_text: 'Введите MAC адрес ESP32'
+            text: 'A4:CF:12:6B:9A:1C'
+            multiline: False
+            font_size: '14sp'
+            size_hint_y: 0.08
